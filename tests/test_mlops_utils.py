@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.mlops_utils import quality_gate, calculate_psi
+from src.mlops_utils import calculate_psi, quality_gate
 
 
 def test_quality_gate_passes():

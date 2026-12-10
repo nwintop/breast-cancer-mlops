@@ -2,11 +2,7 @@ import numpy as np
 
 
 def quality_gate(accuracy, recall, precision):
-    return (
-        accuracy >= 0.94
-        and recall >= 0.95
-        and precision >= 0.90
-    )
+    return accuracy >= 0.94 and recall >= 0.95 and precision >= 0.90
 
 
 def calculate_psi(reference, production, bins=10):
@@ -21,6 +17,4 @@ def calculate_psi(reference, production, bins=10):
     ref_pct = np.maximum(ref_counts / len(reference), 0.0001)
     prod_pct = np.maximum(prod_counts / len(production), 0.0001)
 
-    return float(np.sum(
-        (prod_pct - ref_pct) * np.log(prod_pct / ref_pct)
-    ))
+    return float(np.sum((prod_pct - ref_pct) * np.log(prod_pct / ref_pct)))
