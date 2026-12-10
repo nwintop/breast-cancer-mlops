@@ -1,0 +1,12 @@
+bundle:
+  name: breast-cancer-mlops
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-2aaa45e9-6c5f.cloud.databricks.com

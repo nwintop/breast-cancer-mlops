@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    breast_cancer_test_job:
+      name: "[dev] Breast Cancer MLOps Test"
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+
+      tasks:
+        - task_key: verify_deployment
+          notebook_task:
+            notebook_path: ../src/hello.py
+          environment_key: default
